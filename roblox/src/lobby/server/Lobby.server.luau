@@ -91,7 +91,7 @@ for _, x in ipairs({ -20, -8, 8, 20 }) do
 	end
 end
 -- nobody walks round the house: an invisible wall across the end of the lawn
-part({ Name = "HouseFence", Size = Vector3.new(200, 60, 2), Position = Vector3.new(0, 30, -88), Transparency = 1 })
+part({ Name = "HouseFence", Size = Vector3.new(200, 120, 2), Position = Vector3.new(0, 60, -88), Transparency = 1 }) -- 3 Dec: 120 high (the flying reindeer)
 -- ground under the house itself (the lawn stops at z -100; the house goes back further)
 part({ Name = "HouseYard", Size = Vector3.new(160, 2, 80), Position = Vector3.new(0, -1, -138), Material = Enum.Material.Grass, Color = Color3.fromRGB(46, 82, 40) })
 -- a realistic house model (ServerStorage/LobbyProps/House in THIS place) replaces
@@ -356,7 +356,8 @@ for z = 30, -50, -20 do
 	end
 end
 -- edges you cannot walk off
-for _, w in ipairs({ { Vector3.new(200, 40, 2), Vector3.new(0, 20, 100) }, { Vector3.new(200, 40, 2), Vector3.new(0, 20, -100) }, { Vector3.new(2, 40, 200), Vector3.new(100, 20, 0) }, { Vector3.new(2, 40, 200), Vector3.new(-100, 20, 0) } }) do
+-- (3 Dec: 120 high, over the flying reindeer's ceiling of 75)
+for _, w in ipairs({ { Vector3.new(200, 120, 2), Vector3.new(0, 60, 100) }, { Vector3.new(200, 120, 2), Vector3.new(0, 60, -100) }, { Vector3.new(2, 120, 200), Vector3.new(100, 60, 0) }, { Vector3.new(2, 120, 200), Vector3.new(-100, 60, 0) } }) do
 	part({ Name = "Boundary", Size = w[1], Position = w[2], Transparency = 1 })
 end
 local spawnPad = Instance.new("SpawnLocation")

@@ -456,7 +456,7 @@ local RIDES = {
 	broom = { name = "the Broomstick", verb = "Ride the broom", sign = "\u{1F9F9} the Broomstick - hop on!" },
 	snowmobile = { name = "the Snowmobile", verb = "Ride the snowmobile", sign = "\u{2744} the Snowmobile - zoom!" }, -- 6 Nov
 	tractor = { name = "the Harvest Tractor", verb = "Ride the tractor", sign = "\u{1F69C} the Harvest Tractor - hop on!" }, -- 6 Nov
-	reindeer = { name = "the Flying Reindeer", verb = "Ride the reindeer", sign = "\u{1F98C} the Flying Reindeer - fly!" }, -- 3 Dec, Brent
+	reindeer = { name = "the Flying Reindeer", verb = "Ride the reindeer", sign = "\u{1F98C} the Flying Reindeer - fly!", drop = 1.5 }, -- 3 Dec, Brent
 }
 -- each stand's ride in each season (6 Nov: a second stand, the snowmobile at Christmas)
 local STANDS = {
@@ -577,7 +577,7 @@ function Play.start(remote, notice)
 		local hip = hum.HipHeight
 		local hrpBottom = hrp.Position.Y - hrp.Size.Y / 2 -- the floor + the hip height
 		local floorY = hrpBottom - hip
-		local sitY = hrpBottom - 0.3 -- where they sit (a little below the hip joints)
+		local sitY = hrpBottom - 0.3 - (r.drop or 0) * scale -- where they sit (a little below the hip joints; 3 Dec: the reindeer's `drop`)
 		local lift = math.max(0, floorY + seat - sitY)
 		hum.HipHeight = hip + lift
 		-- the ride under the rider, facing their way: its seat at their seat

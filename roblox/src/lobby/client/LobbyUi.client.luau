@@ -654,7 +654,8 @@ do
 		local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 		if hum then
 			-- 5 Nov: 60% faster on a ride (LobbyPlay)
-			hum.WalkSpeed = (running and RUN or WALK) * (player:GetAttribute("Riding") and 1.6 or 1)
+			local ride = player:GetAttribute("Riding")
+			hum.WalkSpeed = (running and RUN or WALK) * (ride == "reindeer" and 2.2 or ride and 1.6 or 1) -- 3 Dec: the reindeer 2.2x
 		end
 	end
 	player:GetAttributeChangedSignal("Riding"):Connect(apply)

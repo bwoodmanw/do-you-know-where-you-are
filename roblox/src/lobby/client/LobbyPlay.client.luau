@@ -424,10 +424,11 @@ do
 	-- the sleigh and the broom float down slowly; a jingle as the sleigh jumps.
 	-- 3 Dec (Brent): the reindeer flies - hold jump (Space, A on a controller,
 	-- the jump button on a phone) to climb, let go to glide down slowly. It
-	-- stays under FLY_TOP, below the Lobby's invisible edge walls (40 high),
-	-- so it can't leave the lawn or reach the Sky Perch's star
+	-- stays under FLY_TOP, below the Lobby's invisible edge walls (120 high
+	-- since 3 Dec), so it can't leave the lawn, and under the Sky Perch (96)
+	-- (3 Dec, Brent: faster and higher - was 34 high, 22 up, 5 down)
 	local wasFalling = false
-	local FLY_TOP, FLY_UP, GLIDE = 34, 22, 5
+	local FLY_TOP, FLY_UP, GLIDE = 75, 34, 6
 	RunService.Heartbeat:Connect(function()
 		local kind = player:GetAttribute("Riding")
 		if kind ~= "sleigh" and kind ~= "broom" and kind ~= "reindeer" then
