@@ -1534,9 +1534,13 @@ function House.buildObjects(world)
 			-- 1 Nov (Brent): the Harvest Barn has no code - no keypad to see (the
 			-- part stays hidden for the code that points at it), a sign over the
 			-- doors instead; Main turns it into EXIT when the last turkey is caught
-			if world.map.theme == "barn" then
+			-- (3 Dec, Brent) Claus Manor too: its door opens when every real
+			-- present is open - a red sign instead of the keypad (Main puts the
+			-- keypad back if a floor ever has no presents)
+			local claus = world.map.theme == "claus"
+			if world.map.theme == "barn" or claus then
 				entry.keypad.Transparency, entry.keypad.CanCollide = 1, false
-				local sign = part(root, { Name = "BarnExitSign", Size = Vector3.new(T - 1, 2.6, 0.25), Position = base + Vector3.new(0, 11.9, T / 2 + 0.13), Color = Color3.fromRGB(70, 42, 26), Material = Enum.Material.WoodPlanks })
+				local sign = part(root, { Name = claus and "ClausExitSign" or "BarnExitSign", Size = Vector3.new(T - 1, 2.6, 0.25), Position = base + Vector3.new(0, 11.9, T / 2 + 0.13), Color = claus and Color3.fromRGB(150, 25, 35) or Color3.fromRGB(70, 42, 26), Material = claus and Enum.Material.SmoothPlastic or Enum.Material.WoodPlanks })
 				local sg = Instance.new("SurfaceGui")
 				sg.Face = Enum.NormalId.Back
 				sg.CanvasSize = Vector2.new(420, 160)
@@ -1548,13 +1552,14 @@ function House.buildObjects(world)
 				words.BackgroundTransparency = 1
 				words.TextScaled = true
 				words.Font = Enum.Font.FredokaOne
-				words.TextColor3 = Color3.fromRGB(255, 196, 70)
-				words.Text = "\u{1F983} Catch all the turkeys!"
+				words.TextColor3 = claus and Color3.fromRGB(255, 236, 160) or Color3.fromRGB(255, 196, 70)
+				words.Text = claus and "\u{1F381} Open all the real presents!" or "\u{1F983} Catch all the turkeys!"
 				words.Parent = sg
 				entry.exitSign = words
 			end
+			entry.keys = {}
 			for i, col in ipairs(world.map.theme == "barn" and {} or Config.COLORS) do
-				part(root, { Name = "Key", Size = Vector3.new(0.5, 0.5, 0.1), Position = entry.keypad.Position + Vector3.new(((i - 1) % 2) * 0.7 - 0.35, 0.4 - math.floor((i - 1) / 2) * 0.7, 0.18), Material = Enum.Material.Neon, Color = Config.COLOR3[col], CanCollide = false })
+				entry.keys[i] = part(root, { Name = "Key", Transparency = claus and 1 or 0, Size = Vector3.new(0.5, 0.5, 0.1), Position = entry.keypad.Position + Vector3.new(((i - 1) % 2) * 0.7 - 0.35, 0.4 - math.floor((i - 1) / 2) * 0.7, 0.18), Material = Enum.Material.Neon, Color = Config.COLOR3[col], CanCollide = false })
 			end
 			entry.usePrompt = prompt(entry.keypad, "Use keypad", "Big door")
 			-- Tinker can pick the keypad once a game to learn one colour

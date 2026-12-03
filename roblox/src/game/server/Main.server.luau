@@ -3441,6 +3441,23 @@ function round.placePresents()
 	if nReal == 0 then
 		state.presentHunt = nil -- nowhere to put them: an ordinary door
 		RoundState:SetAttribute("Presents", nil)
+		-- (3 Dec) the keypad back, and its prompts on again
+		if door then
+			for _, k in ipairs({ "usePrompt", "padPrompt" }) do
+				if door[k] then
+					door[k].Enabled = true
+				end
+			end
+			if door.keypad then
+				door.keypad.Transparency, door.keypad.CanCollide = 0, true
+			end
+			for _, key in ipairs(door.keys or {}) do
+				key.Transparency = 0
+			end
+			if door.exitSign then
+				door.exitSign.Text = "\u{1F512} Crack the door code!"
+			end
+		end
 		return
 	end
 	-- which are real: the first nReal of a shuffled list

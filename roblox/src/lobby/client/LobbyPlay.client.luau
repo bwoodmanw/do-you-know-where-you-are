@@ -421,11 +421,16 @@ do
 	end)
 	pose()
 
-	-- the sleigh and the broom float down slowly; a jingle as the sleigh jumps
+	-- the sleigh and the broom float down slowly; a jingle as the sleigh jumps.
+	-- 3 Dec (Brent): the reindeer flies - hold jump (Space, A on a controller,
+	-- the jump button on a phone) to climb, let go to glide down slowly. It
+	-- stays under FLY_TOP, below the Lobby's invisible edge walls (40 high),
+	-- so it can't leave the lawn or reach the Sky Perch's star
 	local wasFalling = false
+	local FLY_TOP, FLY_UP, GLIDE = 34, 22, 5
 	RunService.Heartbeat:Connect(function()
 		local kind = player:GetAttribute("Riding")
-		if kind ~= "sleigh" and kind ~= "broom" then
+		if kind ~= "sleigh" and kind ~= "broom" and kind ~= "reindeer" then
 			return
 		end
 		local char = player.Character
@@ -434,6 +439,25 @@ do
 			return
 		end
 		local v = hrp.AssemblyLinearVelocity
+		if kind == "reindeer" then
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			local held = UIS:IsKeyDown(Enum.KeyCode.Space) or UIS:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonA) or (hum ~= nil and hum.Jump)
+			if held and hrp.Position.Y < FLY_TOP then
+				if hum and hum.FloorMaterial ~= Enum.Material.Air and v.Y < 1 then
+					hum:ChangeState(Enum.HumanoidStateType.Jumping) -- take off
+				end
+				hrp.AssemblyLinearVelocity = Vector3.new(v.X, FLY_UP, v.Z)
+			elseif held then
+				hrp.AssemblyLinearVelocity = Vector3.new(v.X, math.min(v.Y, 0), v.Z) -- the ceiling: hover
+			elseif v.Y < -GLIDE then
+				hrp.AssemblyLinearVelocity = Vector3.new(v.X, -GLIDE, v.Z)
+			end
+			if held and not wasFalling then
+				sound(Config.SOUNDS.bell, hrp, 0.35)
+			end
+			wasFalling = held
+			return
+		end
 		if v.Y < -12 then
 			hrp.AssemblyLinearVelocity = Vector3.new(v.X, -12, v.Z)
 		end

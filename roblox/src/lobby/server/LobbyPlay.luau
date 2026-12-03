@@ -374,6 +374,39 @@ local function rideModel(kind)
 		bit({ Name = "HeadLamp", Shape = Enum.PartType.Ball, Size = Vector3.new(0.6, 0.45, 0.3), CFrame = CFrame.new(0, 1.55, -2.25), Color = Color3.fromRGB(255, 245, 200), Material = Enum.Material.Neon })
 		bit({ Name = "TailLamp", Size = Vector3.new(1.2, 0.25, 0.1), CFrame = CFrame.new(0, 1.3, 2.52), Color = Color3.fromRGB(230, 40, 50), Material = Enum.Material.Neon })
 		seat = 2.3
+	elseif kind == "reindeer" then
+		-- 3 Dec (Brent): a flying reindeer in place of the snowmobile - a red
+		-- saddle on its back, antlers, a glowing red nose and a harness bell
+		local FUR, LIGHT, DARK = Color3.fromRGB(140, 90, 55), Color3.fromRGB(225, 195, 150), Color3.fromRGB(70, 45, 30)
+		local ANTLER = Color3.fromRGB(235, 215, 175)
+		body = bit({ Name = "RideBody", Shape = Enum.PartType.Ball, Size = Vector3.new(2.4, 2.4, 4.4), CFrame = CFrame.new(0, 2.7, 0), Color = FUR, Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "Belly", Shape = Enum.PartType.Ball, Size = Vector3.new(2, 1.6, 3.6), CFrame = CFrame.new(0, 2.25, 0), Color = LIGHT, Material = Enum.Material.SmoothPlastic })
+		for _, lx in ipairs({ -0.7, 0.7 }) do
+			for _, lz in ipairs({ -1.4, 1.4 }) do
+				bit({ Name = "Leg", Size = Vector3.new(0.45, 2.1, 0.45), CFrame = CFrame.new(lx, 1.05, lz), Color = FUR, Material = Enum.Material.SmoothPlastic })
+				bit({ Name = "Hoof", Size = Vector3.new(0.5, 0.3, 0.55), CFrame = CFrame.new(lx, 0.15, lz - 0.03), Color = DARK, Material = Enum.Material.SmoothPlastic })
+			end
+		end
+		bit({ Name = "Neck", Shape = Enum.PartType.Ball, Size = Vector3.new(1.1, 2.4, 1.1), CFrame = CFrame.new(0, 3.9, -1.9) * CFrame.Angles(math.rad(-25), 0, 0), Color = FUR, Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "Head", Shape = Enum.PartType.Ball, Size = Vector3.new(1.3, 1.2, 1.7), CFrame = CFrame.new(0, 4.95, -2.45), Color = FUR, Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "Muzzle", Shape = Enum.PartType.Ball, Size = Vector3.new(0.9, 0.75, 0.9), CFrame = CFrame.new(0, 4.7, -3.1), Color = LIGHT, Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "Nose", Shape = Enum.PartType.Ball, Size = Vector3.new(0.45, 0.45, 0.45), CFrame = CFrame.new(0, 4.8, -3.55), Color = Color3.fromRGB(240, 30, 40), Material = Enum.Material.Neon })
+		for _, ex in ipairs({ -1, 1 }) do
+			bit({ Name = "Eye", Shape = Enum.PartType.Ball, Size = Vector3.new(0.22, 0.22, 0.22), CFrame = CFrame.new(ex * 0.38, 5.2, -3.05), Color = Color3.fromRGB(20, 20, 24), Material = Enum.Material.SmoothPlastic })
+			bit({ Name = "Ear", Shape = Enum.PartType.Ball, Size = Vector3.new(0.3, 0.5, 0.8), CFrame = CFrame.new(ex * 0.75, 5.35, -2.25) * CFrame.Angles(0, 0, math.rad(ex * 50)), Color = FUR, Material = Enum.Material.SmoothPlastic })
+			-- an antler: a stem leaning out and back, two tines
+			local root = CFrame.new(ex * 0.35, 5.45, -2.3) * CFrame.Angles(math.rad(25), 0, math.rad(-ex * 25))
+			bit({ Name = "Antler", Size = Vector3.new(0.18, 1.5, 0.18), CFrame = root * CFrame.new(0, 0.75, 0), Color = ANTLER, Material = Enum.Material.SmoothPlastic })
+			bit({ Name = "Antler", Size = Vector3.new(0.15, 0.7, 0.15), CFrame = root * CFrame.new(0, 0.7, 0) * CFrame.Angles(0, 0, math.rad(-ex * 55)) * CFrame.new(0, 0.35, 0), Color = ANTLER, Material = Enum.Material.SmoothPlastic })
+			bit({ Name = "Antler", Size = Vector3.new(0.15, 0.6, 0.15), CFrame = root * CFrame.new(0, 1.4, 0) * CFrame.Angles(math.rad(45), 0, 0) * CFrame.new(0, 0.3, 0), Color = ANTLER, Material = Enum.Material.SmoothPlastic })
+		end
+		bit({ Name = "Tail", Shape = Enum.PartType.Ball, Size = Vector3.new(0.6, 0.6, 0.5), CFrame = CFrame.new(0, 3.1, 2.25), Color = Color3.fromRGB(245, 240, 230), Material = Enum.Material.SmoothPlastic })
+		-- the saddle and the harness with its bell
+		bit({ Name = "Saddle", Size = Vector3.new(2.1, 0.35, 1.8), CFrame = CFrame.new(0, 3.85, 0.3), Color = Color3.fromRGB(196, 36, 44), Material = Enum.Material.Fabric })
+		bit({ Name = "SaddleTrim", Size = Vector3.new(2.2, 0.12, 1.9), CFrame = CFrame.new(0, 3.7, 0.3), Color = GOLD, Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "Harness", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.25, 1.5, 1.5), CFrame = CFrame.new(0, 3.75, -1.65) * CFrame.Angles(math.rad(-25), 0, 0) * CFrame.Angles(0, math.rad(90), 0), Color = Color3.fromRGB(196, 36, 44), Material = Enum.Material.SmoothPlastic })
+		bit({ Name = "SleighBell", Shape = Enum.PartType.Ball, Size = Vector3.new(0.45, 0.45, 0.45), CFrame = CFrame.new(0, 3.2, -2.25), Color = GOLD, Material = Enum.Material.Metal })
+		seat = 4.0
 	elseif kind == "tractor" then
 		-- 6 Nov (Brent): a harvest tractor for Thanksgiving - big back wheels,
 		-- a low hood in front (the rider's legs go over it), a hay bale behind
@@ -423,11 +456,12 @@ local RIDES = {
 	broom = { name = "the Broomstick", verb = "Ride the broom", sign = "\u{1F9F9} the Broomstick - hop on!" },
 	snowmobile = { name = "the Snowmobile", verb = "Ride the snowmobile", sign = "\u{2744} the Snowmobile - zoom!" }, -- 6 Nov
 	tractor = { name = "the Harvest Tractor", verb = "Ride the tractor", sign = "\u{1F69C} the Harvest Tractor - hop on!" }, -- 6 Nov
+	reindeer = { name = "the Flying Reindeer", verb = "Ride the reindeer", sign = "\u{1F98C} the Flying Reindeer - fly!" }, -- 3 Dec, Brent
 }
 -- each stand's ride in each season (6 Nov: a second stand, the snowmobile at Christmas)
 local STANDS = {
 	{ at = Play.STAND, rides = { thanksgiving = "turkey", christmas = "sleigh", halloween = "broom" } },
-	{ at = Play.STAND2, rides = { christmas = "snowmobile", thanksgiving = "tractor" } },
+	{ at = Play.STAND2, rides = { christmas = "reindeer", thanksgiving = "tractor" } }, -- 3 Dec (Brent): the reindeer, not the snowmobile
 }
 
 function Play.start(remote, notice)
@@ -531,7 +565,7 @@ function Play.start(remote, notice)
 		-- the ride sized to the rider: a sleigh about as long as they are tall
 		local _, csize = ModelBounds(char)
 		local tall = math.max(3, csize.Y)
-		local scale = tall / (kind == "turkey" and 5 or (kind == "sleigh" or kind == "snowmobile" or kind == "tractor") and 4.4 or 4)
+		local scale = tall / ((kind == "turkey" or kind == "reindeer") and 5 or (kind == "sleigh" or kind == "snowmobile" or kind == "tractor") and 4.4 or 4)
 		m:ScaleTo(scale)
 		seat *= scale
 		m.Name = "Ride"
@@ -568,7 +602,8 @@ function Play.start(remote, notice)
 		hum.UseJumpPower = true
 		hum.JumpPower = math.max(hum.JumpPower, 50) * 1.35
 		plr:SetAttribute("Riding", kind)
-		notice(plr, "\u{2B50} You're riding " .. r.name .. "! Run, jump - and try the bounce pads. Press E (Y on a controller, Get off on a phone) to hop down.")
+		notice(plr, kind == "reindeer" and "\u{1F98C} You're riding the Flying Reindeer! Hold jump to fly up, let go to glide down. Press E (Y on a controller, Get off on a phone) to hop down."
+			or ("\u{2B50} You're riding " .. r.name .. "! Run, jump - and try the bounce pads. Press E (Y on a controller, Get off on a phone) to hop down."))
 	end
 
 	-- ---------- the ride stands ----------
