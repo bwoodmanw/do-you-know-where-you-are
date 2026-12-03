@@ -2265,9 +2265,10 @@ do
 			for _, skin in ipairs(Config.SKINS or {}) do
 				if skin.skill == sk.id and Seasons.skinOut(skin) then -- (6 Nov: `from`, the Christmas skins on Dec 1)
 					local price, ps = Seasons.skinPrice(skin)
-					if price and Seasons.openWindow(ps.id) then
+					local hs = Seasons.skinSeason(skin)
+					if (price and Seasons.openWindow(ps.id)) or (not price and hs and (skin.pass or 0) > 0 and Seasons.openWindow(hs.id)) then
 						table.insert(now, skin)
-					elseif (skin.pass or 0) > 0 and not price then
+					elseif (skin.pass or 0) > 0 and not hs then
 						-- (3 Dec, Brent) a holiday skin (priced in its season's
 						-- item) is sold only while its season's shop is open
 						table.insert(later, skin)
@@ -2679,9 +2680,9 @@ local function paintSkins()
 		-- (6 Nov: a skin not out yet shows only to whoever owns it)
 		if skin.skill == selected and not skin.hidden and (Seasons.skinOut(skin) or skinOwned[skin.id]) and ((skin.pass or 0) > 0 or Seasons.skinPrice(skin) or skinOwned[skin.id]) then
 			-- (3 Dec, Brent) a holiday skin out of its season: only for whoever owns it
-			local price, ps = Seasons.skinPrice(skin)
+			local hs = Seasons.skinSeason(skin)
 			local own = skinOwned[skin.id] or (profile.skinsEarned and profile.skinsEarned[skin.id])
-			if not price or own or Seasons.openWindow(ps.id) then
+			if not hs or own or Seasons.openWindow(hs.id) then
 				table.insert(mine, skin)
 			end
 		end

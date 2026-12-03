@@ -319,7 +319,7 @@ Config.BADGES = {
 	nightmare = 1282994468042939, -- Nightmare Escaper: escaped on Nightmare
 	plushies = 4046817833899589, -- Plushie Collector: found every lost plushie
 	cane = 2401445065578683, -- Candy Cane Collector: found the Christmas goal of candy canes (3 Nov; checked on Roblox's API: enabled)
-	speedrun = 0, -- Speedrunner: beat the Weekly Speedrun Challenge (22 Nov; 0 until made in Creator Hub)
+	speedrun = 1031448786880546, -- Speedrunner: beat the Weekly Speedrun Challenge (3 Dec; checked on Roblox's API: "Speed runner", enabled, Escape Crew)
 }
 
 -- (22 Nov, Brent) the Weekly Speedrun Challenge (shared/Speedrun.luau): one
@@ -1150,10 +1150,12 @@ Config.NOTIFY = { messageId = "148e62f6-efd3-e349-bd48-3614612744c7", secret = "
 -- not shown). model = the model's name in Party House
 -- ServerStorage/Characters (or in CHARACTER_ASSETS once saved to Roblox).
 Config.SKINS = {
-	{ id = "tinker_pumpkin", skill = "tinker", name = "Pumpkin Patch Tinker", model = "TinkerPumpkin", pass = 2019380267 },
-	{ id = "shadow_ghost", skill = "shadow", name = "Ghostly Shadow", model = "ShadowGhost", pass = 2019074273 },
+	-- season = (3 Dec, Brent) a Game Pass skin of a holiday: on sale only while
+	-- that season's shop is open; owners keep it all year
+	{ id = "tinker_pumpkin", skill = "tinker", name = "Pumpkin Patch Tinker", model = "TinkerPumpkin", pass = 2019380267, season = "halloween" },
+	{ id = "shadow_ghost", skill = "shadow", name = "Ghostly Shadow", model = "ShadowGhost", pass = 2019074273, season = "halloween" },
 	{ id = "glow_candy", skill = "glow", name = "Candy Glow", model = "GlowCandy", pass = 2019554271 },
-	{ id = "patch_halloween", skill = "patch", name = "Halloween Nurse Patch", model = "PatchHalloween", pass = 2019356268 },
+	{ id = "patch_halloween", skill = "patch", name = "Halloween Nurse Patch", model = "PatchHalloween", pass = 2019356268, season = "halloween" },
 	{ id = "brainy_space", skill = "brainy", name = "Space Cadet Brainy", model = "BrainySpace", pass = 2019890265 },
 	{ id = "muscle_snow", skill = "muscle", name = "Snow Day Muscle", model = "MuscleSnow", pass = 2018270268 },
 	{ id = "echo_star", skill = "echo", name = "Starlight Echo", model = "EchoStar", pass = 2017922280 },

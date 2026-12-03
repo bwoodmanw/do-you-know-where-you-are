@@ -210,4 +210,11 @@ function Seasons.skinPrice(skin)
 	return nil
 end
 
+-- (3 Dec) the season a skin belongs to: the one it's priced in, or its
+-- `season` (a holiday's Game Pass skin), or nil for a year-round skin
+function Seasons.skinSeason(skin)
+	local _, ps = Seasons.skinPrice(skin)
+	return ps or (skin.season and Seasons.get(skin.season)) or nil
+end
+
 return Seasons
