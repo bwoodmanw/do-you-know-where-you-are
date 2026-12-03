@@ -179,17 +179,15 @@ function Seasons.openWindow(id, now)
 	return nil
 end
 
--- a boost's look while a season's shop is open (Thanksgiving: Apple Cider for
--- Second Wind; `name`, `icon`, `image`), the running season's first, or nil.
--- The Lobby shop, the next-game bar and the boost buttons in a game use it
+-- a boost's look while its season runs (Thanksgiving: Apple Cider for
+-- Second Wind; `name`, `icon`, `image`), or nil. The Lobby shop, the next-game
+-- bar and the boost buttons in a game use it. (3 Dec, Brent: Thanksgiving
+-- names at Christmas) only the running season's: Christmas has no looks of its
+-- own, and the Feather Shop's week after Thanksgiving gave its names to them
 function Seasons.look(boostId, now)
-	for _, w in ipairs(Seasons.shops(now)) do
-		local look = w.season.looks and w.season.looks[boostId]
-		if look then
-			return look
-		end
-	end
-	return nil
+	local s = Seasons.active(now)
+	local look = s and s.looks and s.looks[boostId]
+	return look or nil
 end
 
 -- what a player has to spend of a season's currency (stats: the profile's)

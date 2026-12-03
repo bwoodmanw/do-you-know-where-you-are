@@ -1183,6 +1183,15 @@ do
 			local _, sid = FeastMeter.key()
 			remotes:SetAttribute("Feast", key and total or nil)
 			remotes:SetAttribute("FeastSeason", key and sid or nil)
+			-- (3 Dec) the season is over: the feast table goes (a Lobby server
+			-- started in November kept it)
+			if not key and feastSet then
+				feastSet = false
+				local old = workspace:FindFirstChild("LobbyFeast")
+				if old then
+					old:Destroy()
+				end
+			end
 			-- the last stage sets the feast table in the Lobby
 			if key and not feastSet then
 				for _, i in ipairs(FeastMeter.reached(sid, total)) do
