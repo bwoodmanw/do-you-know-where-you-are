@@ -379,8 +379,8 @@ local function rideModel(kind)
 		-- saddle on its back, antlers, a glowing red nose and a harness bell
 		local FUR, LIGHT, DARK = Color3.fromRGB(140, 90, 55), Color3.fromRGB(225, 195, 150), Color3.fromRGB(70, 45, 30)
 		local ANTLER = Color3.fromRGB(235, 215, 175)
-		body = bit({ Name = "RideBody", Shape = Enum.PartType.Ball, Size = Vector3.new(2.4, 2.4, 4.4), CFrame = CFrame.new(0, 2.7, 0), Color = FUR, Material = Enum.Material.SmoothPlastic })
-		bit({ Name = "Belly", Shape = Enum.PartType.Ball, Size = Vector3.new(2, 1.6, 3.6), CFrame = CFrame.new(0, 2.25, 0), Color = LIGHT, Material = Enum.Material.SmoothPlastic })
+		body = bit({ Name = "RideBody", Size = Vector3.new(1, 1, 1), CFrame = CFrame.new(0, 2.45, 0), Transparency = 1 })
+		bit({ Name = "Belly", Shape = Enum.PartType.Ball, Size = Vector3.new(2.3, 2, 4.2), CFrame = CFrame.new(0, 2.45, 0), Color = FUR, Material = Enum.Material.SmoothPlastic })
 		for _, lx in ipairs({ -0.7, 0.7 }) do
 			for _, lz in ipairs({ -1.4, 1.4 }) do
 				bit({ Name = "Leg", Size = Vector3.new(0.45, 2.1, 0.45), CFrame = CFrame.new(lx, 1.05, lz), Color = FUR, Material = Enum.Material.SmoothPlastic })
@@ -401,12 +401,10 @@ local function rideModel(kind)
 			bit({ Name = "Antler", Size = Vector3.new(0.15, 0.6, 0.15), CFrame = root * CFrame.new(0, 1.4, 0) * CFrame.Angles(math.rad(45), 0, 0) * CFrame.new(0, 0.3, 0), Color = ANTLER, Material = Enum.Material.SmoothPlastic })
 		end
 		bit({ Name = "Tail", Shape = Enum.PartType.Ball, Size = Vector3.new(0.6, 0.6, 0.5), CFrame = CFrame.new(0, 3.1, 2.25), Color = Color3.fromRGB(245, 240, 230), Material = Enum.Material.SmoothPlastic })
-		-- the saddle and the harness with its bell
-		bit({ Name = "Saddle", Size = Vector3.new(2.1, 0.35, 1.8), CFrame = CFrame.new(0, 3.85, 0.3), Color = Color3.fromRGB(196, 36, 44), Material = Enum.Material.Fabric })
-		bit({ Name = "SaddleTrim", Size = Vector3.new(2.2, 0.12, 1.9), CFrame = CFrame.new(0, 3.7, 0.3), Color = GOLD, Material = Enum.Material.SmoothPlastic })
+		-- the harness with its bell (3 Dec: no saddle - Brent)
 		bit({ Name = "Harness", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.25, 1.5, 1.5), CFrame = CFrame.new(0, 3.75, -1.65) * CFrame.Angles(math.rad(-25), 0, 0) * CFrame.Angles(0, math.rad(90), 0), Color = Color3.fromRGB(196, 36, 44), Material = Enum.Material.SmoothPlastic })
 		bit({ Name = "SleighBell", Shape = Enum.PartType.Ball, Size = Vector3.new(0.45, 0.45, 0.45), CFrame = CFrame.new(0, 3.2, -2.25), Color = GOLD, Material = Enum.Material.Metal })
-		seat = 4.0
+		seat = 3.45 -- the top of its back
 	elseif kind == "tractor" then
 		-- 6 Nov (Brent): a harvest tractor for Thanksgiving - big back wheels,
 		-- a low hood in front (the rider's legs go over it), a hay bale behind
@@ -443,14 +441,15 @@ local function rideModel(kind)
 	return m, seat
 end
 
--- (3 Dec) the ride's parts held to its body - made once the ride is where it
--- goes, so every part keeps the place it was put in
-local function weldRide(m)
-	local body = m.PrimaryPart
+-- (3 Dec, Brent's photos: the body stayed on the ground while the rest rode
+-- along) every part of the ride welded straight to the rider's root, where
+-- it was put - no part hangs off another, so none can be left behind
+local function weldRide(m, hrp)
 	for _, d in ipairs(m:GetDescendants()) do
-		if d:IsA("BasePart") and d ~= body then
-			local w = Instance.new("WeldConstraint")
-			w.Part0, w.Part1 = body, d
+		if d:IsA("BasePart") then
+			local w = Instance.new("Weld")
+			w.C0 = hrp.CFrame:ToObjectSpace(d.CFrame)
+			w.Part0, w.Part1 = hrp, d
 			w.Parent = d
 		end
 	end
@@ -601,14 +600,18 @@ function Play.start(remote, notice)
 		-- the weld holds it until the rider rises, so the weld doesn't snap the
 		-- body down after the other parts were placed - they rise together
 		m:PivotTo(base - Vector3.new(0, lift, 0))
-		weldRide(m)
 		-- welded to the rider's root where they will sit (they rise by `lift`)
-		local weld = Instance.new("Weld")
-		weld.Part0 = hrp
-		weld.Part1 = m.PrimaryPart
-		weld.C0 = hrp.CFrame:ToObjectSpace(m.PrimaryPart.CFrame)
-		weld.Parent = m.PrimaryPart
+		weldRide(m, hrp)
 		m.Parent = char
+		-- (3 Dec) a check in Output (F9): where the body and the saddle sit
+		-- from the rider a second later - they should be ~1 stud apart
+		task.delay(1, function()
+			local b, s = m:FindFirstChild("RideBody"), m:FindFirstChild("Belly") or m:FindFirstChild("SleighBench") or m:FindFirstChild("RideBody")
+			if b and s and hrp.Parent then
+				print(string.format("[Ride v3] %s scale %.2f lift %.2f | body %.1f, back %.1f studs below the rider's root",
+					kind, scale, lift, hrp.Position.Y - b.Position.Y, hrp.Position.Y - s.Position.Y))
+			end
+		end)
 		riding[plr] = { model = m, hum = hum, hip = hip, jump = hum.JumpPower }
 		hum.UseJumpPower = true
 		hum.JumpPower = math.max(hum.JumpPower, 50) * 1.35
