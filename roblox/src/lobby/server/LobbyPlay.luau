@@ -440,6 +440,13 @@ local function rideModel(kind)
 		seat = 1.8
 	end
 	m.PrimaryPart = body
+	return m, seat
+end
+
+-- (3 Dec) the ride's parts held to its body - made once the ride is where it
+-- goes, so every part keeps the place it was put in
+local function weldRide(m)
+	local body = m.PrimaryPart
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("BasePart") and d ~= body then
 			local w = Instance.new("WeldConstraint")
@@ -447,7 +454,6 @@ local function rideModel(kind)
 			w.Parent = d
 		end
 	end
-	return m, seat
 end
 
 local RIDES = {
@@ -456,7 +462,7 @@ local RIDES = {
 	broom = { name = "the Broomstick", verb = "Ride the broom", sign = "\u{1F9F9} the Broomstick - hop on!" },
 	snowmobile = { name = "the Snowmobile", verb = "Ride the snowmobile", sign = "\u{2744} the Snowmobile - zoom!" }, -- 6 Nov
 	tractor = { name = "the Harvest Tractor", verb = "Ride the tractor", sign = "\u{1F69C} the Harvest Tractor - hop on!" }, -- 6 Nov
-	reindeer = { name = "the Flying Reindeer", verb = "Ride the reindeer", sign = "\u{1F98C} the Flying Reindeer - fly!", drop = 1.5 }, -- 3 Dec, Brent
+	reindeer = { name = "the Flying Reindeer", verb = "Ride the reindeer", sign = "\u{1F98C} the Flying Reindeer - fly!" }, -- 3 Dec, Brent
 }
 -- each stand's ride in each season (6 Nov: a second stand, the snowmobile at Christmas)
 local STANDS = {
@@ -577,7 +583,7 @@ function Play.start(remote, notice)
 		local hip = hum.HipHeight
 		local hrpBottom = hrp.Position.Y - hrp.Size.Y / 2 -- the floor + the hip height
 		local floorY = hrpBottom - hip
-		local sitY = hrpBottom - 0.3 - (r.drop or 0) * scale -- where they sit (a little below the hip joints; 3 Dec: the reindeer's `drop`)
+		local sitY = hrpBottom - 0.3 -- where they sit (a little below the hip joints)
 		local lift = math.max(0, floorY + seat - sitY)
 		hum.HipHeight = hip + lift
 		-- the ride under the rider, facing their way: its seat at their seat
@@ -590,12 +596,17 @@ function Play.start(remote, notice)
 		look = look.Magnitude > 0.01 and look.Unit or Vector3.new(0, 0, -1)
 		local at = Vector3.new(hrp.Position.X, rideBottom + pivotUp, hrp.Position.Z)
 		local base = CFrame.lookAt(at, at + look)
-		m:PivotTo(base)
+		-- (3 Dec, Brent's photos: the reindeer's body sat on the ground, its legs,
+		-- head and saddle up round the rider) placed `lift` lower now, where
+		-- the weld holds it until the rider rises, so the weld doesn't snap the
+		-- body down after the other parts were placed - they rise together
+		m:PivotTo(base - Vector3.new(0, lift, 0))
+		weldRide(m)
 		-- welded to the rider's root where they will sit (they rise by `lift`)
 		local weld = Instance.new("Weld")
 		weld.Part0 = hrp
 		weld.Part1 = m.PrimaryPart
-		weld.C0 = (hrp.CFrame + Vector3.new(0, lift, 0)):ToObjectSpace(m.PrimaryPart.CFrame)
+		weld.C0 = hrp.CFrame:ToObjectSpace(m.PrimaryPart.CFrame)
 		weld.Parent = m.PrimaryPart
 		m.Parent = char
 		riding[plr] = { model = m, hum = hum, hip = hip, jump = hum.JumpPower }
