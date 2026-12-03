@@ -432,6 +432,26 @@ local function say(kind, text, data, toPlayer)
 	end
 end
 
+-- (3 Dec, Brent: winning a badge showed nothing in the game - Roblox's own
+-- pop-up doesn't always appear) a badge given, and the player told on
+-- screen the first time they earn it. Call it in a task (it waits on Roblox)
+local function awardBadge(plr, id)
+	if not id or id <= 0 or not plr.Parent then
+		return
+	end
+	local BadgeService = game:GetService("BadgeService")
+	local okHas, has = pcall(BadgeService.UserHasBadgeAsync, BadgeService, plr.UserId, id)
+	if okHas and has then
+		return -- had it already: nothing to say
+	end
+	local ok, given = pcall(BadgeService.AwardBadge, BadgeService, plr.UserId, id)
+	if ok and given and plr.Parent then
+		local okInfo, info = pcall(BadgeService.GetBadgeInfoAsync, BadgeService, id)
+		local name = okInfo and info and info.Name or "a new badge"
+		say("info", "\u{1F3C5} Badge earned: " .. name .. "! See it on your Roblox profile.", nil, plr)
+	end
+end
+
 -- daily quests: count something this player did; a finished quest pays at once
 local Quests = require(ReplicatedStorage.Shared.Quests)
 local function quest(plr, kind, n)
@@ -818,11 +838,7 @@ local function checkEnd()
 							row.speedrun = 0 -- beaten again: already paid this week
 						end
 						if (Config.BADGES.speedrun or 0) > 0 then
-							task.spawn(function()
-								pcall(function()
-									game:GetService("BadgeService"):AwardBadge(plr.UserId, Config.BADGES.speedrun)
-								end)
-							end)
+							task.spawn(awardBadge, plr, Config.BADGES.speedrun)
 						end
 					elseif ch and ch.map.id == mapId and ch.par[state.diff] then
 						row.speedrunMiss = ch.par[state.diff] -- the par it missed
@@ -852,14 +868,8 @@ local function checkEnd()
 	require(ReplicatedStorage.Shared.BalanceLog).record(mapId, state.diff, #list, escaped, seconds, won, partyLevel())
 	-- badges (each only if made in Creator Hub: Config.BADGES)
 	task.spawn(function()
-		local BadgeService = game:GetService("BadgeService")
 		local function award(plr, key)
-			local id = Config.BADGES[key]
-			if id and id > 0 then
-				pcall(function()
-					BadgeService:AwardBadge(plr.UserId, id)
-				end)
-			end
+			awardBadge(plr, Config.BADGES[key])
 		end
 		local mi = Progress.mapIndex(mapId)
 		local m = mi and Progress.MAPS[mi]
@@ -2617,9 +2627,7 @@ function round.placePlushie()
 								end
 							end
 							if n >= #Config.PLUSHIES and (Config.BADGES.plushies or 0) > 0 then
-								task.spawn(pcall, function()
-									game:GetService("BadgeService"):AwardBadge(plr.UserId, Config.BADGES.plushies)
-								end)
+								task.spawn(awardBadge, plr, Config.BADGES.plushies)
 							end
 						end
 					end
@@ -3038,9 +3046,7 @@ function round.placeCandyCorn()
 							end
 							local badge = e.badge and Config.BADGES[e.badge] or 0
 							if e.goal and n >= e.goal and badge > 0 then
-								task.spawn(pcall, function()
-									game:GetService("BadgeService"):AwardBadge(plr.UserId, badge)
-								end)
+								task.spawn(awardBadge, plr, badge)
 							end
 						end
 					end
@@ -3282,9 +3288,7 @@ function round.placeTurkeys()
 					say("info", "\u{1F983} " .. p.DisplayName .. " has caught " .. R.goal .. " turkeys - Turkey Wrangler!")
 				end
 				if data.stats.turkey >= R.goal and badge > 0 then
-					task.spawn(pcall, function()
-						game:GetService("BadgeService"):AwardBadge(p.UserId, badge)
-					end)
+					task.spawn(awardBadge, p, badge)
 				end
 			end
 		end
