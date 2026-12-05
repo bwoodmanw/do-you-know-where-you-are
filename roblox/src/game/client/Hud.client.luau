@@ -36,6 +36,25 @@ local T = Config.TILE
 
 local NIGHT = Color3.fromRGB(26, 16, 38)
 local TOUCH = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+-- (5 Dec, Brent: on tablets the jump button covered our tiles) Roblox's jump
+-- button is bigger and higher on a screen over 500 on its short side, so
+-- there the bottom-right tiles go up TLIFT more
+local TLIFT = 0
+do
+	local cam = workspace.CurrentCamera
+	for _ = 1, 40 do
+		if cam and cam.ViewportSize.X > 2 then
+			break
+		end
+		task.wait(0.05)
+		cam = workspace.CurrentCamera
+	end
+	local short = cam and math.min(cam.ViewportSize.X, cam.ViewportSize.Y) or 0
+	if TOUCH and short > 500 then
+		-- up to 80, less on a short tablet so the top row stays on screen
+		TLIFT = math.clamp(short - 580, 0, 80)
+	end
+end
 local PUMP = Color3.fromRGB(255, 138, 31)
 local CREAM = Color3.fromRGB(255, 244, 224)
 
@@ -486,7 +505,7 @@ roomName = label(bars, { Size = UDim2.new(1, -16, 0, 32), Position = UDim2.fromO
 do
 -- the team's items, as icons above the active boosts: a key for each locked
 -- door still shut, and the Confetti Cannons (they stay through a cage)
-local itemRow = frame(gui, { Size = UDim2.fromOffset(318, 58), Position = TOUCH and UDim2.new(1, -328, 1, -562) or UDim2.new(1, -328, 1, -422), BackgroundTransparency = 1 })
+local itemRow = frame(gui, { Size = UDim2.fromOffset(318, 58), Position = TOUCH and UDim2.new(1, -328, 1, -562 - TLIFT) or UDim2.new(1, -328, 1, -422), BackgroundTransparency = 1 })
 local itemList = Instance.new("UIListLayout")
 itemList.FillDirection = Enum.FillDirection.Horizontal
 itemList.HorizontalAlignment = Enum.HorizontalAlignment.Right
@@ -586,7 +605,7 @@ do
 end
 
 -- ---------- action buttons ----------
-local acts = frame(gui, { Size = UDim2.fromOffset(318, 240), Position = TOUCH and UDim2.new(1, -328, 1, -390) or UDim2.new(1, -328, 1, -250), BackgroundTransparency = 1 }) -- 10 Oct: bigger tiles
+local acts = frame(gui, { Size = UDim2.fromOffset(318, 240), Position = TOUCH and UDim2.new(1, -328, 1, -390 - TLIFT) or UDim2.new(1, -328, 1, -250), BackgroundTransparency = 1 }) -- 10 Oct: bigger tiles
 local grid = Instance.new("UIGridLayout")
 grid.CellSize = UDim2.fromOffset(100, 74)
 grid.CellPadding = UDim2.fromOffset(6, 6)
@@ -1721,7 +1740,7 @@ end)
 -- Tap boosts (Candy, Energy Drink, Extra Clue) sit in the bag until used;
 -- keys 1 and 2 on a keyboard. Shield and Head Start work by themselves and
 -- show as ON badges (the shield greys out once it has saved you).
-local boostBar = frame(gui, { Size = UDim2.fromOffset(318, 56), Position = TOUCH and UDim2.new(1, -328, 1, -452) or UDim2.new(1, -328, 1, -312), BackgroundTransparency = 1 }) -- with the bigger tiles (10 Oct); 5 Nov (Brent): just above the action tiles - with a third row (a level-20 button) they covered it
+local boostBar = frame(gui, { Size = UDim2.fromOffset(318, 56), Position = TOUCH and UDim2.new(1, -328, 1, -452 - TLIFT) or UDim2.new(1, -328, 1, -312), BackgroundTransparency = 1 }) -- with the bigger tiles (10 Oct); 5 Nov (Brent): just above the action tiles - with a third row (a level-20 button) they covered it
 local boostList = Instance.new("UIListLayout")
 boostList.FillDirection = Enum.FillDirection.Horizontal
 boostList.HorizontalAlignment = Enum.HorizontalAlignment.Right
@@ -2256,7 +2275,7 @@ end)
 
 -- ---------- boosts working right now: icon and how long is left ----------
 end
-local activeRow = frame(gui, { Size = UDim2.fromOffset(318, 46), Position = TOUCH and UDim2.new(1, -328, 1, -502) or UDim2.new(1, -328, 1, -362), BackgroundTransparency = 1 })
+local activeRow = frame(gui, { Size = UDim2.fromOffset(318, 46), Position = TOUCH and UDim2.new(1, -328, 1, -502 - TLIFT) or UDim2.new(1, -328, 1, -362), BackgroundTransparency = 1 })
 local activeList = Instance.new("UIListLayout")
 activeList.FillDirection = Enum.FillDirection.Horizontal
 activeList.HorizontalAlignment = Enum.HorizontalAlignment.Right
@@ -2380,7 +2399,7 @@ do
 	local pct = label(speedSlot, { Name = "Pct", Size = UDim2.new(1, 0, 0, 14), Position = UDim2.fromOffset(0, -2), Text = "", TextColor3 = Color3.fromRGB(255, 230, 120), TextStrokeTransparency = 0.2, ZIndex = 3 })
 	-- a line floats up over the boost row whenever a skill or boost gives you
 	-- something: "+6% stamina", "+5% speed for 3 s"
-	local floatAt = TOUCH and UDim2.new(1, -310, 1, -514) or UDim2.new(1, -310, 1, -374)
+	local floatAt = TOUCH and UDim2.new(1, -310, 1, -514 - TLIFT) or UDim2.new(1, -310, 1, -374)
 	local floating = 0
 	local function float(text, color)
 		floating += 1

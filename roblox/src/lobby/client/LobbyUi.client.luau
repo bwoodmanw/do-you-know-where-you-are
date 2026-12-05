@@ -685,7 +685,10 @@ do
 	end)
 	if UserInputService.TouchEnabled then
 		local runBtn
-		runBtn = button(gui, "\u{1F3C3} Run", { Size = UDim2.fromOffset(110, 50), Position = UDim2.new(1, -130, 1, -200), ZIndex = 5 }, function()
+		-- (5 Dec, Brent) above the jump button, which is bigger and higher on tablets
+		local cam = workspace.CurrentCamera
+		local tablet = cam and math.min(cam.ViewportSize.X, cam.ViewportSize.Y) > 500
+		runBtn = button(gui, "\u{1F3C3} Run", { Size = UDim2.fromOffset(110, 50), Position = UDim2.new(1, -130, 1, tablet and -280 or -200), ZIndex = 5 }, function()
 			running = not running
 			runBtn.BackgroundColor3 = running and PUMP or PLUM
 			apply()
