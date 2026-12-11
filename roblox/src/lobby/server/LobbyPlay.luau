@@ -376,7 +376,7 @@ local function rideModel(kind)
 		seat = 2.3
 	elseif kind == "reindeer" then
 		-- 3 Dec (Brent): a flying reindeer in place of the snowmobile - a red
-		-- saddle on its back, antlers, a glowing red nose and a harness bell
+		-- saddle on its back, antlers, a dark nose (not red: Brent, 11 Dec) and a harness bell
 		local FUR, LIGHT, DARK = Color3.fromRGB(140, 90, 55), Color3.fromRGB(225, 195, 150), Color3.fromRGB(70, 45, 30)
 		local ANTLER = Color3.fromRGB(235, 215, 175)
 		body = bit({ Name = "RideBody", Size = Vector3.new(1, 1, 1), CFrame = CFrame.new(0, 2.45, 0), Transparency = 1 })
@@ -390,7 +390,7 @@ local function rideModel(kind)
 		bit({ Name = "Neck", Shape = Enum.PartType.Ball, Size = Vector3.new(1.1, 2.4, 1.1), CFrame = CFrame.new(0, 3.9, -1.9) * CFrame.Angles(math.rad(-25), 0, 0), Color = FUR, Material = Enum.Material.SmoothPlastic })
 		bit({ Name = "Head", Shape = Enum.PartType.Ball, Size = Vector3.new(1.3, 1.2, 1.7), CFrame = CFrame.new(0, 4.95, -2.45), Color = FUR, Material = Enum.Material.SmoothPlastic })
 		bit({ Name = "Muzzle", Shape = Enum.PartType.Ball, Size = Vector3.new(0.9, 0.75, 0.9), CFrame = CFrame.new(0, 4.7, -3.1), Color = LIGHT, Material = Enum.Material.SmoothPlastic })
-		bit({ Name = "Nose", Shape = Enum.PartType.Ball, Size = Vector3.new(0.45, 0.45, 0.45), CFrame = CFrame.new(0, 4.8, -3.55), Color = Color3.fromRGB(240, 30, 40), Material = Enum.Material.Neon })
+		bit({ Name = "Nose", Shape = Enum.PartType.Ball, Size = Vector3.new(0.45, 0.45, 0.45), CFrame = CFrame.new(0, 4.8, -3.55), Color = Color3.fromRGB(45, 32, 28), Material = Enum.Material.SmoothPlastic }) -- dark, not a glowing red (Brent, 11 Dec: a red-nosed reindeer is a trademarked character)
 		for _, ex in ipairs({ -1, 1 }) do
 			bit({ Name = "Eye", Shape = Enum.PartType.Ball, Size = Vector3.new(0.22, 0.22, 0.22), CFrame = CFrame.new(ex * 0.38, 5.2, -3.05), Color = Color3.fromRGB(20, 20, 24), Material = Enum.Material.SmoothPlastic })
 			bit({ Name = "Ear", Shape = Enum.PartType.Ball, Size = Vector3.new(0.3, 0.5, 0.8), CFrame = CFrame.new(ex * 0.75, 5.35, -2.25) * CFrame.Angles(0, 0, math.rad(ex * 50)), Color = FUR, Material = Enum.Material.SmoothPlastic })
